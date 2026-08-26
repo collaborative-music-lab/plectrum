@@ -1,0 +1,136 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset='utf-8' />
+    <title>plectrum</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='./css/main.css' rel='stylesheet' />  
+    <link rel="stylesheet" href="./css/style.css"> 
+
+    <script src='https://charlieroberts.codeberg.page/teeny/teeny.js'></script>
+    <!-- External CDN Dependencies -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/15.0.4/Tone.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.0/p5.js"></script>
+    <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+    <script src="https://unpkg.com/nexusui/dist/NexusUI.js"></script>
+
+
+  </head>
+
+  <body>
+     <!-- Top Navigation Bar -->
+    <div class="top-bar">
+        <div class="top-content">
+            <button id="newBtn">New</button>
+            <button id="openBtn">Open</button>
+            <button id="saveBtn">Save</button>
+            <a href="#" class="nav-link">Help</a>
+            <a href="#" class="nav-link">About</a>
+        </div>
+    </div>
+
+      <!-- Main Container -->
+    <div class="container">
+        <!-- Left Panel (Code Editor) -->
+        <div class="left-panel">
+            <!-- Left Panel Header -->
+            <div class="panel-header">
+                <label>Code Editor:</label>
+                <select id="leftViewSelect">
+                    <option value="view1">HTML</option>
+                    <option value="view2">CSS</option>
+                    <option value="view3">JavaScript</option>
+                </select>
+            </div>
+            <!-- Left Panel Content -->
+            <div class="panel-content">
+                <div id="left-view1" class="view active">
+                    <div class="teeny-editor" contenteditable="true" spellcheck="false" data-view="html">
+                      <!-- Load your bundles -->
+                      <!-- When you push new changes, increment these -->
+                      <script src="https://creativitas-tech.github.io/Creativitas3/timing-bundle.min.js?v=5000"></script>
+                      <script src="https://creativitas-tech.github.io/Creativitas3/synth-bundle.min.js?v=5000"></script>
+                      <script>
+    // Wait a moment, then test
+
+                        // Define initializeClasses in HTML, not in the bundle
+    function initializeClasses() {
+        for (const key in window) {
+            if (key[0] === key[0].toUpperCase() && 
+                typeof window[key] === 'function' &&
+                key !== 'initializeClasses') {
+                
+                const lowerKey = key.charAt(0).toLowerCase() + key.slice(1);
+                if (!window[lowerKey]) {
+                    window[lowerKey] = window[key];
+                }
+            }
+        }
+        console.log('Classes initialized');
+    }
+    
+    setTimeout(() => {
+        console.log('Drone available?', typeof window.Drone);
+        console.log('initializeClasses available?', typeof window.initializeClasses);
+        
+        if (typeof window.initializeClasses === 'function') {
+            window.initializeClasses();
+        } else {
+            console.error('initializeClasses not found in bundle');
+        }
+    }, 1000);
+</script>
+
+                      
+                      
+                    </div>
+                </div>
+                <div id="left-view2" class="view">
+                    <div class="teeny-editor" contenteditable="true" spellcheck="false" data-view="css"></div>
+                </div>
+                <div id="left-view3" class="view">
+                    <div class="teeny-editor" contenteditable="true" spellcheck="false" data-view="javascript"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Draggable Divider -->
+        <div class="divider" id="divider"></div>
+
+        <!-- Right Panel (Graphical Elements) -->
+        <div class="right-panel">
+            <!-- Right Panel Header -->
+            <div class="panel-header">
+                <label>Preview:</label>
+                <select id="rightViewSelect">
+                    <option value="view1">Rendered</option>
+                    <option value="view2">Tree View</option>
+                    <option value="view3">Properties</option>
+                </select>
+            </div>
+            <!-- Right Panel Content -->
+            <div class="panel-content">
+                <div id="right-view1" class="view active">
+                    <div id="Canvas"></div> 
+                </div>
+                <div id="right-view2" class="view">
+                    <div class="tree-area">
+                        <p>Tree view will appear here</p>
+                    </div>
+                </div>
+                <div id="right-view3" class="view">
+                    <div class="properties-area">
+                        <p>Properties panel will appear here</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src='./src/main.js' type="module" defer></script>
+    <script src='./src/rules.js' defer></script>
+    <script src='./src/layout.js' defer></script>
+  </body>
+</html>
